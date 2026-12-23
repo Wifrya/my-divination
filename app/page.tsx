@@ -124,7 +124,7 @@ export default function DivinationSite() {
   };
   const pickFanCard = (idx: number) => {
     const need = tarotSpread === "single" ? 1 : 3;
-    if (tarotPicked.length >= need || tarotFan[idx].picked) return;
+   if (tarotPicked.length >= need) return;
     const picked = { ...tarotFan[idx], revealed: true };
     const nextPicked = [...tarotPicked, picked];
     setTarotFan((prev) => prev.map((c, i) => (i === idx ? picked : c)));
